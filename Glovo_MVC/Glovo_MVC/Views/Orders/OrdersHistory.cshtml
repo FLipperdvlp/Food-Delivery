@@ -1,0 +1,8 @@
+﻿@using System.Reflection
+@model Glovo_MVC.Models.Orders.OrdersHistoryViewModel
+<h1>History: </h1>
+
+@foreach (var order in Model.Orders)
+{
+    <p>Order from @order.RestaurantName. Courier: @order.CourierName | @order.CreatedAt</p>
+}

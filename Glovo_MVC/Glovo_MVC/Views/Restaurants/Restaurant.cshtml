@@ -1,0 +1,43 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@model Glovo_MVC.Models.Restaurants.RestaurantViewModel
+
+<form asp-action="EditRestaurant" asp-controller="Restaurants" asp-route-id="@Model.Id" method="post">
+    <div>
+        <label asp-for="NewName"></label>
+        <input asp-for="NewName" class="form-control" />
+        <span asp-validation-for="NewName" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="NewAddress"></label>
+        <input asp-for="NewAddress" class="form-control" />
+        <span asp-validation-for="NewAddress" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="NewOpensAt"></label>
+        <input asp-for="NewOpensAt" type="time" class="form-control" />
+        <span asp-validation-for="NewOpensAt" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="NewClosesAt"></label>
+        <input asp-for="NewClosesAt" type="time" class="form-control" />
+        <span asp-validation-for="NewClosesAt" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+<hr />
+
+<h1>Restaurant @Model.Id</h1>
+<p>Name: @Model.Name</p>
+<p>Address: @Model.Address</p>
+
+<h3>Dishes:</h3>
+@foreach (var dish in Model.Dishes)
+{
+    <p>@dish.Name (@dish.Price UAH)</p>
+}

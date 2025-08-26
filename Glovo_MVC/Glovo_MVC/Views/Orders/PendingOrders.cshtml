@@ -1,0 +1,6 @@
+﻿@model Glovo_MVC.Models.Orders.PendingOrdersViewModel
+<h1>Pending orders:</h1>
+@foreach (var order in Model.Orders)
+{
+    <p>Order from @order.RestaurantAddress | Created at: @order.CreatedAt</p>
+}

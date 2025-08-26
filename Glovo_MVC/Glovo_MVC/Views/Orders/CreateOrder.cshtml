@@ -1,0 +1,40 @@
+﻿@model Glovo_MVC.Models.Orders.CreateOrderViewModel
+
+@using (Html.BeginForm("CreateOrder", "Orders", FormMethod.Post))
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Image</th>
+            <th>Dish</th>
+            <th>Price</th>
+            <th>Quantity</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for (int i = 0; i < Model.Dishes.Count; i++)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(Model.Dishes[i].ImageUrl))
+                    {
+                        <img src="@Model.Dishes[i].ImageUrl" alt="@Model.Dishes[i].Name" style="width: 80px; height: auto;" />
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(m => m.Dishes[i].Name)
+                    @Html.HiddenFor(m => m.Dishes[i].Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => m.Dishes[i].Price)
+                </td>
+                <td>
+                    @Html.TextBoxFor(m => m.Dishes[i].Quantity, new { @class = "form-control", type = "number", min = "0" })
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+ 
+    <button type="submit" class="btn btn-primary">Submit Order</button>
+}

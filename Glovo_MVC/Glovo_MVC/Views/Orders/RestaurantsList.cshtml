@@ -1,0 +1,8 @@
+@model Glovo_MVC.Models.Restaurants.RestaurantsListViewModel
+
+<h1>This is restaurants list</h1>
+
+@foreach (var restaurant in Model.Restaurants)
+{
+    <p>Name: @restaurant.Name | Address: @restaurant.Address | Works: @restaurant.OpenAt - @restaurant.CloseAt | Id: @restaurant.Id</p>
+}
