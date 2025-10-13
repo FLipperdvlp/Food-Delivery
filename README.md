@@ -67,4 +67,3 @@ The project simulates a **food delivery system** similar to Glovo, where users c
 - .NET 8 SDK  
 - SQL Server 2022 (or LocalDB)  
 - Visual Studio 2022 with ASP.NET Core development tools  
-
